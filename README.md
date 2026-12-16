@@ -1,6 +1,112 @@
 # Question Brief
 
-A lightweight Agent Skill for turning a vague request into a clear brief before acting. It works with DSH and Claude Code, and can be uploaded to Claude.ai as a custom skill.
+**English** | [中文](#中文版)
+
+A lightweight Agent Skill that turns a vague request into a clear brief before acting. It works with DSH (DeepSeek Harness), Claude Code, and Claude.ai.
+
+## What it does
+
+- Checks a request against six fields: goal, why now, definition of done / verification, constraints and non-goals, context and examples, and unknowns.
+- Asks only the key gaps, at most five questions, each with a recommended answer.
+- Asks one round and waits for your answers.
+- Turns the answers into a complete six-field brief and a minimal next step.
+- Does not execute the downstream task until you confirm.
+
+It is both a "don't act yet" prompt pattern and a reusable Agent Skill.
+
+## Install in DSH
+
+The user-level skill directory is `~/.dsh/skills`. Clone this repo there:
+
+```sh
+git clone https://github.com/louiseeyou/question-brief.git ~/.dsh/skills/question-brief
+```
+
+Or copy this folder to `~/.dsh/skills/question-brief/`.
+
+Then type in a session:
+
+```text
+/question-brief I want to ...
+```
+
+If the skill does not appear in the `/` menu yet, refresh the page or start a new session.
+
+For a project-level install, use `<project>/.dsh/skills/question-brief/`.
+
+## Use in Claude
+
+This is a standard `SKILL.md`; it works in Claude Code and Claude.ai.
+
+### Claude Code
+
+Clone the repo into Claude Code's user skill directory:
+
+```sh
+git clone https://github.com/louiseeyou/question-brief.git ~/.claude/skills/question-brief
+```
+
+Then type:
+
+```text
+/question-brief I want to ...
+```
+
+`disable-model-invocation: true` in `SKILL.md` is honored by Claude Code, so the skill is invoked manually with `/question-brief` by default. The project-level path is `<project>/.claude/skills/question-brief/`.
+
+Reference: [Claude Code skills docs](https://code.claude.com/docs/en/skills).
+
+### Claude.ai (web / desktop / mobile app)
+
+1. Open **Settings > Capabilities** and enable **Create and edit files** (older label: **Code execution and file creation**). Skills require this capability.
+2. Download the repo as a ZIP from GitHub (**Code > Download ZIP**), unzip it, and rename the folder to `question-brief` (it must contain `SKILL.md`).
+3. Zip the entire `question-brief` folder again.
+4. Open [claude.ai/customize/skills](https://claude.ai/customize/skills) or go to **Plugins** in the sidebar; click **Add** (or **+** under **Customize > Skills**) and choose **Upload plugin / Upload a skill** to upload the ZIP.
+5. In a chat, explicitly invoke it: **"Use the question-brief skill: ..."**. If it does not trigger, confirm the skill is enabled and name it more explicitly.
+
+Reference: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+
+This is a pure Markdown instruction file with no scripts or external code. You can read `SKILL.md` before enabling it.
+
+## Example
+
+```text
+/question-brief I want to organize my study materials with AI, but I don't know where to start.
+```
+
+It should restate the goal, ask at most five key questions (for example, "Where are your materials now?" and "What do you want to produce?"), each with a recommended answer. After you answer, it will produce the full brief and a first step.
+
+## Triggering
+
+By default, the skill is **invoked by the user** with `/question-brief`, because `SKILL.md` contains:
+
+```yaml
+disable-model-invocation: true
+```
+
+Delete that line if you want the model to use it automatically when it decides the goal is unclear.
+
+## Sources & credits
+
+- The core inspiration is **Matt Pocock**'s [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) / [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md): align on intent through rounds of questions before starting work.
+- It is also inspired by **Lauren Tan (@poteto)**'s verification-first practice, trust ladder, and habit of turning repeated corrections into reusable capabilities. See the conversation [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://www.youtube.com/watch?v=MN9dGgmLyso) (2026-10-03).
+- Further secondary reading: [XiaoHu.AI's interview analysis](https://xiaohu.ai/article/poteto-agent-engineering/), [MaiYang's notes on Lauren's learning path](https://maiyang.me/post/2026-10-18-lauren-tan-handing-work-to-agents/), and [AHEAD #177's podcast breakdown](https://podscan.fm/podcasts/ahead-wei-lai-bu-da-yang/episodes/177-danggrill-me-yu-jian-poteto-matt-ft-lauren-33wan-ke-xing-vs-3bai-wan-dian-yue).
+- **The six-field brief, the five-question limit, and the minimal next step are this repository's independent synthesis and rewrite. This is not an official skill from Matt Pocock, Lauren Tan, or any original project, and this repository does not copy their code or text.** This project is an independent implementation and is not affiliated with or endorsed by them.
+
+## Design notes
+
+- Each question includes a recommended answer so you can simply reply "yes" while still having room to correct it.
+- "Don't act yet" is a hard rule: no downstream execution before the brief is confirmed.
+
+## License
+
+MIT
+
+<a id="中文版"></a>
+
+# 中文版
+
+[English](#question-brief) | **中文**
 
 一个轻量的 Agent Skill（可用于 DSH、Claude Code 和 Claude.ai）：在开始任务前，把模糊请求收敛成一页 brief。
 
@@ -61,7 +167,7 @@ git clone https://github.com/louiseeyou/question-brief.git ~/.claude/skills/ques
 1. 打开 **Settings > Capabilities**，启用 **Create and edit files**（旧版界面叫 **Code execution and file creation**）；Skills 需要这个能力。
 2. 从 GitHub 页面下载 ZIP（**Code > Download ZIP**），解压后把文件夹改名为 `question-brief`（文件夹里要有 `SKILL.md`）。
 3. 把整个 `question-brief` 文件夹重新压缩成 ZIP。
-4. 打开 [claude.ai/customize/skills](https://claude.ai/customize/skills)，或在左侧 **Plugins / Customize > Skills** 里点击 “+”，选择 **Upload a skill / Upload plugin**，上传该 ZIP。
+4. 打开 [claude.ai/customize/skills](https://claude.ai/customize/skills)，或在左侧 **Plugins / Customize > Skills** 里点击 “+”/“Add”，选择 **Upload a skill / Upload plugin**，上传该 ZIP。
 5. 在对话里明确点名：**“使用 question-brief 技能，我想……”**。如果它没有触发，先确认技能已启用，再更明确地指定它。
 
 参考：[在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-use-skills-in-claude)。
@@ -97,18 +203,6 @@ disable-model-invocation: true
 
 - “每个问题附推荐答案”是为了让你可以直接回“是”，同时保留纠正的空间。
 - “先别动手”是硬规则：没有确认 brief 之前，不应开始执行。
-
-## English
-
-Question Brief is a small pre-work Agent Skill for DSH, Claude Code, and Claude.ai. It inspects a vague request against six fields, asks at most five high-leverage questions (each with a recommended answer), waits for your reply, and then produces a complete brief plus a minimal next step. It will not execute the downstream task until you confirm.
-
-For DSH, clone this repo into `~/.dsh/skills/question-brief`, then run `/question-brief <your goal>`.
-
-For Claude Code, clone this repo into `~/.claude/skills/question-brief`, then run `/question-brief <your goal>`. Remove `disable-model-invocation` from `SKILL.md` if you want the model to invoke it automatically.
-
-For Claude.ai, enable the code execution / file creation option in Settings > Capabilities (the label may be "Create and edit files" or the older "Code execution and file creation"), upload a ZIP of the `question-brief` folder from Customize > Skills, then explicitly ask Claude to use the question-brief skill.
-
-Credits: inspired by Matt Pocock's grilling / grill-me skills and Lauren Tan's verification-first work. The six-field brief and five-question limit are this repo's independent synthesis. This project is not an official skill and is not affiliated with or endorsed by them. See the Chinese section above for source links.
 
 ## License
 
