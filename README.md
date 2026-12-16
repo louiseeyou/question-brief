@@ -1,8 +1,8 @@
 # Question Brief
 
-A lightweight DSH (DeepSeek Harness) skill for turning a vague request into a clear brief before acting.
+A lightweight Agent Skill for turning a vague request into a clear brief before acting. It works with DSH and Claude Code, and can be uploaded to Claude.ai as a custom skill.
 
-一个用于 DSH（DeepSeek Harness）的 skill：在开始任务前，把模糊请求收敛成一页 brief。
+一个轻量的 Agent Skill（可用于 DSH、Claude Code 和 Claude.ai）：在开始任务前，把模糊请求收敛成一页 brief。
 
 ## 它做什么
 
@@ -12,7 +12,7 @@ A lightweight DSH (DeepSeek Harness) skill for turning a vague request into a cl
 - 回答后输出完整的六字段 brief 和“最小下一步”
 - 在你确认之前，不执行下游任务
 
-它既是 ChatGPT/Claude 式的“先别动手”提示词，也是一个可复用的 DSH skill。
+它既是“先别动手”的提示词，也是一个可复用的 Agent Skill（DSH / Claude）。
 
 ## 安装到 DSH
 
@@ -33,6 +33,40 @@ git clone https://github.com/louiseeyou/question-brief.git ~/.dsh/skills/questio
 如果 `/` 菜单里暂时看不到它，刷新页面或新开一个会话。
 
 项目级安装可以放到 `<project>/.dsh/skills/question-brief/`。
+
+## 在 Claude 中使用
+
+这个 skill 是标准的 `SKILL.md`，Claude Code 和 Claude.ai 都可以使用。
+
+### Claude Code
+
+把仓库放到 Claude Code 的用户技能目录：
+
+```sh
+git clone https://github.com/louiseeyou/question-brief.git ~/.claude/skills/question-brief
+```
+
+然后在 Claude Code 里输入：
+
+```text
+/question-brief 我想在两周内做出……
+```
+
+`SKILL.md` 里的 `disable-model-invocation: true` 在 Claude Code 中也生效，所以默认需要手动输入 `/question-brief`。项目级目录是 `<project>/.claude/skills/question-brief/`。
+
+参考：[Claude Code skills 文档](https://code.claude.com/docs/en/skills)。
+
+### Claude.ai（网页 / 桌面 / 手机 App）
+
+1. 打开 **Settings > Capabilities**，启用 **Code execution and file creation**（旧版界面叫 **Create and edit files**）；Skills 需要这个能力。
+2. 从 GitHub 页面下载 ZIP（**Code > Download ZIP**），解压后把文件夹改名为 `question-brief`（文件夹里要有 `SKILL.md`）。
+3. 把整个 `question-brief` 文件夹重新压缩成 ZIP。
+4. 打开 [claude.ai/customize/skills](https://claude.ai/customize/skills)，或在左侧 **Plugins / Customize > Skills** 里点击 “+”，选择 **Upload a skill / Upload plugin**，上传该 ZIP。
+5. 在对话里明确点名：**“使用 question-brief 技能，我想……”**。如果它没有触发，先确认技能已启用，再更明确地指定它。
+
+参考：[在 Claude 中使用技能](https://support.claude.com/en/articles/12512180-use-skills-in-claude)。
+
+这是纯 Markdown 的指令文件，没有脚本或外部代码；启用前可以先查看 `SKILL.md`。
 
 ## 示例
 
@@ -66,9 +100,13 @@ disable-model-invocation: true
 
 ## English
 
-Question Brief is a small pre-work skill for DSH. It inspects a vague request against six fields, asks at most five high-leverage questions (each with a recommended answer), waits for your reply, and then produces a complete brief plus a minimal next step. It will not execute the downstream task until you confirm.
+Question Brief is a small pre-work Agent Skill for DSH, Claude Code, and Claude.ai. It inspects a vague request against six fields, asks at most five high-leverage questions (each with a recommended answer), waits for your reply, and then produces a complete brief plus a minimal next step. It will not execute the downstream task until you confirm.
 
-Install by cloning this repo into `~/.dsh/skills/question-brief`, then run `/question-brief <your goal>`. Remove `disable-model-invocation` from `SKILL.md` if you want the model to invoke it automatically.
+For DSH, clone this repo into `~/.dsh/skills/question-brief`, then run `/question-brief <your goal>`.
+
+For Claude Code, clone this repo into `~/.claude/skills/question-brief`, then run `/question-brief <your goal>`. Remove `disable-model-invocation` from `SKILL.md` if you want the model to invoke it automatically.
+
+For Claude.ai, upload a ZIP of the `question-brief` folder from Customize > Skills, then explicitly ask Claude to use the question-brief skill.
 
 Credits: inspired by Matt Pocock's grilling / grill-me skills and Lauren Tan's verification-first work. The six-field brief and five-question limit are this repo's independent synthesis. This project is not an official skill and is not affiliated with or endorsed by them. See the Chinese section above for source links.
 
