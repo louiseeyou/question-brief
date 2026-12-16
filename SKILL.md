@@ -80,3 +80,7 @@ disable-model-invocation: true
 
 ## 待确认
 按这个 brief 开始吗？还是先修改？
+
+---
+
+*来源与致谢：本 skill 受 Matt Pocock 的 grilling / grill-me 与 Lauren Tan 的 verification-first 实践启发；独立实现，非官方；完整来源见 [README](README.md)。*

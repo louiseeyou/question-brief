@@ -52,10 +52,15 @@ disable-model-invocation: true
 
 如果你希望模型在发现目标不清时自动使用它，删除这一行即可。
 
+## 理念来源与致谢
+
+- 核心灵感来自 **Matt Pocock** 的 [grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) / [grill-me](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md)：通过一轮轮问题先对齐意图，再开始做。
+- 也受到 **Lauren Tan（@poteto）** 的 verification-first、信任阶梯，以及“把重复纠正沉淀成可复用能力”的实践启发；相关对谈见 Matt Pocock 的 [LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX](https://www.youtube.com/watch?v=MN9dGgmLyso)（2026-10-03）。
+- 进一步的二手整理：[XiaoHu.AI 的访谈解读](https://xiaohu.ai/article/poteto-agent-engineering/)、[MaiYang 对 Lauren 学习路径的整理](https://maiyang.me/post/2026-10-18-lauren-tan-handing-work-to-agents/)、[AHEAD #177 的播客拆解](https://podscan.fm/podcasts/ahead-wei-lai-bu-da-yang/episodes/177-danggrill-me-yu-jian-poteto-matt-ft-lauren-33wan-ke-xing-vs-3bai-wan-dian-yue)。
+- **六字段 brief、最多 5 问和最小下一步是本仓库作者的独立综合与改写，不是 Matt Pocock、Lauren Tan 或任何原项目的官方 skill；本仓库未复制他们的代码或文本。** 本项目是独立实现，与原作者及其项目无隶属或背书关系。
+
 ## 设计说明
 
-- 它受 Matt Pocock 的 grilling / grill-me 和 Lauren Tan 的 verification-first 实践启发，但只保留了轻量的“最多 5 个问题”入口，不替代完整的 grilling。
-- 它是独立实现，与 Matt Pocock、Lauren Tan 及其项目无关联。
 - “每个问题附推荐答案”是为了让你可以直接回“是”，同时保留纠正的空间。
 - “先别动手”是硬规则：没有确认 brief 之前，不应开始执行。
 
@@ -64,6 +69,8 @@ disable-model-invocation: true
 Question Brief is a small pre-work skill for DSH. It inspects a vague request against six fields, asks at most five high-leverage questions (each with a recommended answer), waits for your reply, and then produces a complete brief plus a minimal next step. It will not execute the downstream task until you confirm.
 
 Install by cloning this repo into `~/.dsh/skills/question-brief`, then run `/question-brief <your goal>`. Remove `disable-model-invocation` from `SKILL.md` if you want the model to invoke it automatically.
+
+Credits: inspired by Matt Pocock's grilling / grill-me skills and Lauren Tan's verification-first work. The six-field brief and five-question limit are this repo's independent synthesis. This project is not an official skill and is not affiliated with or endorsed by them. See the Chinese section above for source links.
 
 ## License
 
