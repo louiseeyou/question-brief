@@ -58,7 +58,7 @@ git clone https://github.com/louiseeyou/question-brief.git ~/.claude/skills/ques
 
 ### Claude.ai（网页 / 桌面 / 手机 App）
 
-1. 打开 **Settings > Capabilities**，启用 **Code execution and file creation**（旧版界面叫 **Create and edit files**）；Skills 需要这个能力。
+1. 打开 **Settings > Capabilities**，启用 **Create and edit files**（旧版界面叫 **Code execution and file creation**）；Skills 需要这个能力。
 2. 从 GitHub 页面下载 ZIP（**Code > Download ZIP**），解压后把文件夹改名为 `question-brief`（文件夹里要有 `SKILL.md`）。
 3. 把整个 `question-brief` 文件夹重新压缩成 ZIP。
 4. 打开 [claude.ai/customize/skills](https://claude.ai/customize/skills)，或在左侧 **Plugins / Customize > Skills** 里点击 “+”，选择 **Upload a skill / Upload plugin**，上传该 ZIP。
@@ -106,7 +106,7 @@ For DSH, clone this repo into `~/.dsh/skills/question-brief`, then run `/questio
 
 For Claude Code, clone this repo into `~/.claude/skills/question-brief`, then run `/question-brief <your goal>`. Remove `disable-model-invocation` from `SKILL.md` if you want the model to invoke it automatically.
 
-For Claude.ai, upload a ZIP of the `question-brief` folder from Customize > Skills, then explicitly ask Claude to use the question-brief skill.
+For Claude.ai, enable the code execution / file creation option in Settings > Capabilities (the label may be "Create and edit files" or the older "Code execution and file creation"), upload a ZIP of the `question-brief` folder from Customize > Skills, then explicitly ask Claude to use the question-brief skill.
 
 Credits: inspired by Matt Pocock's grilling / grill-me skills and Lauren Tan's verification-first work. The six-field brief and five-question limit are this repo's independent synthesis. This project is not an official skill and is not affiliated with or endorsed by them. See the Chinese section above for source links.
 
